@@ -1,5 +1,5 @@
 <script>
-	import MaintenancePage from '$lib/MaintenancePage.svelte';
+	import MaintenancePage from '#lib/MaintenancePage.svelte';
 </script>
 
 <MaintenancePage code="404" />
