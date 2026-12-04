@@ -4,7 +4,7 @@
 		HTTP_STATUS_FAMILIES,
 		HTTP_STATUS_PAGES,
 		normalizeHttpCode
-	} from '$lib/http-status.js';
+	} from '#lib/http-status.js';
 
 	/** @type {string | number} */
 	export let code = '502';
