@@ -8,8 +8,12 @@ RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run build
 
-FROM caddy:latest
+FROM caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
 
+RUN mkdir -p /var/log/caddy && chown -R 10001:10001 /config /data /var/log/caddy
+USER 10001:10001
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:9000/health || exit 1
 ENV ERROR_CODE=502
 
 WORKDIR /var/www/html
